@@ -35,7 +35,7 @@ class _AddAlarmScreenState extends State<AddAlarmScreen> {
   // Available options
   final List<String> medicineTypes = ['Tablet', 'Capsule', 'Syrup', 'Injection', 'Drops', 'Inhaler'];
   final List<String> timesOptions = ['1', '2', '3', '4'];
-  final List<String> frequencyOptions = ['Daily', 'Weekly', 'Monthly', 'As needed'];
+  final List<String> frequencyOptions = ['Daily', 'Weekly', 'Monthly', 'needed'];
   final List<Color> colorOptions = [
     Colors.blue,
     Colors.red,
@@ -121,11 +121,14 @@ class _AddAlarmScreenState extends State<AddAlarmScreen> {
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
+                    alignment: Alignment.centerLeft,
                     value: selectedTimes,
                     decoration: const InputDecoration(
+                      contentPadding: EdgeInsets.all(10),
                       labelText: 'Times/Day',
-                      prefixIcon: Icon(Icons.repeat),
+                      prefixIcon: Icon(Icons.repeat,size: 16,),
                       border: OutlineInputBorder(),
+
                     ),
                     items: timesOptions.map((times) {
                       return DropdownMenuItem(value: times, child: Text(times));
@@ -140,6 +143,7 @@ class _AddAlarmScreenState extends State<AddAlarmScreen> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: DropdownButtonFormField<String>(
+
                     value: selectedFrequency,
                     decoration: const InputDecoration(
                       labelText: 'Frequency',

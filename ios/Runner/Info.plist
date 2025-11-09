@@ -1,39 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ==================== iOS CONFIGURATION FILE ====================
+  This file configures iOS-specific settings for the app
+  Based on working flutter_local_notifications setup
+-->
 <plist version="1.0">
 <dict>
+	<!-- Basic app metadata -->
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+
 	<key>CFBundleDisplayName</key>
 	<string>Medicine Notifier</string>
+
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
+
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+
 	<key>CFBundleName</key>
 	<string>medicine_notifier</string>
+
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
+
 	<key>CFBundleShortVersionString</key>
 	<string>$(FLUTTER_BUILD_NAME)</string>
+
 	<key>CFBundleSignature</key>
 	<string>????</string>
+
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+
+	<!-- UI Configuration -->
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -41,36 +62,37 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 
+	<!-- ==================== NOTIFICATION CONFIGURATION ==================== -->
 
-	    <!-- newly added keys by me -->
+	<!-- Permission description shown to user when requesting notification access -->
+	<!-- This message appears in the system permission dialog -->
+	<key>NSUserNotificationUsageDescription</key>
+	<string>We need notification permission to remind you when to take your medicines on time.</string>
 
+	<!-- ==================== BACKGROUND MODES ==================== -->
+
+	<!--
+		CRITICAL FOR SOUND TO WORK:
+		UIBackgroundModes with "audio" enables background audio playback
+		This allows the alarm sound to play even when app is not in foreground
+		Same configuration as working flutter_local_notifications setup
+	-->
 	<key>UIBackgroundModes</key>
-    <array>
-        <string>fetch</string>
-        <string>remote-notification</string>
-    </array>
+	<array>
+		<!-- Enable background audio for alarm sounds -->
+		<!-- This is essential for notification sounds to play -->
+		<string>audio</string>
 
-    <key>NSUserNotificationAlertStyle</key>
-    <string>alert</string>
-
-    <key>UIUserInterfaceStyle</key>
-    <string>Light</string>
-
-    <!-- For iOS 10+ -->
-    <key>NSUserNotificationCenter</key>
-    <dict>
-        <key>UNAuthorizationOptionAlert</key>
-        <true/>
-        <key>UNAuthorizationOptionSound</key>
-        <true/>
-        <key>UNAuthorizationOptionBadge</key>
-        <true/>
-    </dict>
+		<!-- Enable remote notifications for push notification support -->
+		<string>remote-notification</string>
+	</array>
 
 </dict>
 </plist>
